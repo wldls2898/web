@@ -30,7 +30,7 @@ body{
     var(--sky-50);
   background-attachment:fixed;
 }
-img{max-width:100%; display:block}
+img{max-width:100%; height:auto; display:block}
 a{color:inherit}
 ::selection{background:#cddfff}
 
@@ -624,11 +624,17 @@ footer b{color:var(--ink); letter-spacing:.14em}
     var spy = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
         if (!en.isIntersecting) return;
+        if (en.target.id === "top") {
+          links.forEach(function(a){ a.classList.remove("active"); });
+          return;
+        }
         var id = "#" + en.target.id;
         links.forEach(function(a){ a.classList.toggle("active", a.getAttribute("href") === id); });
       });
     }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
     sections.forEach(function(s){ spy.observe(s); });
+    var topSec = document.getElementById("top");
+    if (topSec) spy.observe(topSec);
 
     var rev = new IntersectionObserver(function(entries){
       entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add("in"); rev.unobserve(en.target); } });
