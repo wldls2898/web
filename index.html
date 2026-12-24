@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PORTFOLIO. — 곽지인</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600&family=Noto+Sans+KR:wght@400;500&family=Nunito+Sans:wght@900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky-blue: #a0c6fb;
+      --powder-blue: #c5d3f2;
+      --pale-lavender: #c7c2f5;
+      --canvas-bg: #ffffff;
+      --canvas-shadow: rgba(151, 188, 232, 0.19);
+      --ink: #8d949b;
+      --ink-hover: #78b6fa;
+      --word-start: #98c7f9;
+      --word-end: #a8b8fb;
+      --word-o: #a5c3f6;
+      --orbit: #b7d0f5;
+      --sparkle-center: #a5c9f5;
+      --sparkle-mid: #d6e6fb;
+      --sparkle-edge: #bedbf9;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--powder-blue);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      position: relative;
+      min-height: 1400px;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: 'Arimo', 'Noto Sans KR', sans-serif;
+      color: var(--ink);
+      background-color: var(--powder-blue);
+    }
+
+    /* Dreamy grainy pastel sky-blue to lavender gradient ground */
+    .page-ground {
+      position: fixed;
+      inset: -12% 0 -24% 0;
+      z-index: 0;
+      pointer-events: none;
+      background-color: var(--powder-blue);
+      background-image:
+        radial-gradient(ellipse 72% 65% at 8% 12%, rgba(160, 198, 251, 0.95) 0%, rgba(160, 198, 251, 0) 68%),
+        radial-gradient(ellipse 68% 72% at 94% 22%, rgba(199, 194, 245, 0.92) 0%, rgba(199, 194, 245, 0) 70%),
+        radial-gradient(ellipse 80% 60% at 50% 92%, rgba(160, 198, 251, 0.85) 0%, rgba(197, 211, 242, 0) 72%),
+        linear-gradient(100deg, #a0c6fb 0%, #c5d3f2 48%, #c7c2f5 100%);
+      will-change: transform;
+    }
+
+    /* Subtle tactile film grain over the pastel gradient border */
+    .page-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.28;
+      mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 220px 220px;
+    }
+
+    /* Main stage */
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 16px 16px 320px;
+    }
+
+    /* White rounded-rectangle canvas */
+    .canvas {
+      position: relative;
+      width: 968px;
+      max-width: 100%;
+      aspect-ratio: 968 / 640;
+      background: var(--canvas-bg);
+      border-radius: 22px;
+      box-shadow: 0 20px 35px var(--canvas-shadow);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: canvasSettle 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes canvasSettle {
+      0% {
+        opacity: 0;
+        transform: translateY(24px);
+        box-shadow: 0 8px 18px rgba(151, 188, 232, 0.08);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        box-shadow: 0 20px 35px var(--canvas-shadow);
+      }
+    }
+
+    /* Top-right delicate translucent blue curved arc lines */
+    .top-right-arcs {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 34%;
+      height: 44%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Top-left contact details */
+    .contact-block {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      max-width: 230px;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      opacity: 0;
+      animation: fadeOnly 400ms ease-out 700ms forwards;
+    }
+
+    .contact-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 20px;
+      font-family: 'Arimo', sans-serif;
+      font-size: 11px;
+      line-height: 15px;
+      font-weight: 600;
+      letter-spacing: 0.1px;
+      color: var(--ink);
+      text-decoration: none;
+      transition: color 180ms ease;
+    }
+
+    .contact-link + .contact-link {
+      margin-top: 2px;
+    }
+
+    .contact-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 2px;
+      width: 100%;
+      height: 1px;
+      background-color: var(--ink-hover);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .contact-link:hover,
+    .contact-link:focus-visible {
+      color: var(--ink-hover);
+      outline: none;
+    }
+
+    .contact-link:hover::after,
+    .contact-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .contact-link:active {
+      color: var(--ink);
+      transition: color 120ms ease;
+    }
+
+    /* Centerpiece: Wordmark + Dashes + Orbit Rings + Sparkle */
+    .hero-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .wordmark-row {
+      position: relative;
+      width: 82%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4.5%;
+      pointer-events: auto;
+    }
+
+    .dash-line {
+      flex: 0 0 18%;
+      height: 2px;
+      background-image: repeating-linear-gradient(
+        to right,
+        rgba(141, 148, 155, 0.55) 0px,
+        rgba(141, 148, 155, 0.55) 5px,
+        transparent 5px,
+        transparent 11px
+      );
+      opacity: 0;
+      animation: fadeOnly 400ms ease-out 700ms forwards;
+    }
+
+    .wordmark-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 12px;
+      cursor: default;
+    }
+
+    .wordmark {
+      position: relative;
+      z-index: 2;
+      font-family: 'Nunito Sans', sans-serif;
+      font-weight: 900;
+      font-size: clamp(32px, 6.2vw, 66px);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      user-select: none;
+      background: linear-gradient(120deg, var(--word-start) 0%, #a5c3f6 52%, var(--word-end) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      opacity: 0;
+      animation: wordmarkArrive 800ms cubic-bezier(0.22, 1, 0.36, 1) 300ms forwards;
+      transition: filter 250ms ease;
+    }
+
+    .wordmark-wrap:hover .wordmark {
+      filter: hue-rotate(6deg) saturate(1.08);
+    }
+
+    @keyframes wordmarkArrive {
+      0% {
+        opacity: 0;
+        letter-spacing: 0.02em;
+      }
+      100% {
+        opacity: 1;
+        letter-spacing: -0.02em;
+      }
+    }
+
+    /* Orbit rings & sparkle SVG wrapping around the wordmark */
+    .orbit-svg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 118%;
+      height: 235%;
+      transform: translate(-50%, -50%);
+      overflow: visible;
+      pointer-events: none;
+      z-index: 3;
+      transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wordmark-wrap:hover .orbit-svg {
+      transform: translate(-50%, -50%) rotate(1deg);
+    }
+
+    .orbit-ring {
+      fill: none;
+      stroke: var(--orbit);
+      stroke-width: 1.25;
+      stroke-linecap: round;
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+    }
+
+    .orbit-ring--primary {
+      animation: drawOrbit 1100ms cubic-bezier(0.32, 0.08, 0.24, 1) 500ms forwards;
+    }
+
+    .orbit-ring--secondary {
+      stroke-opacity: 0.8;
+      animation: drawOrbit 1100ms cubic-bezier(0.32, 0.08, 0.24, 1) 620ms forwards;
+    }
+
+    @keyframes drawOrbit {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .orbit-sparkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+      transform: scale(0.8);
+      animation: sparkleGlow 500ms cubic-bezier(0.22, 1, 0.36, 1) 1400ms forwards;
+    }
+
+    @keyframes sparkleGlow {
+      0% {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Translucent 3D glass flowers */
+    .flower {
+      position: absolute;
+      pointer-events: none;
+      object-fit: contain;
+      user-select: none;
+      z-index: 3;
+      will-change: transform;
+      filter: drop-shadow(0 6px 14px rgba(151, 188, 232, 0.14));
+    }
+
+    /* #0 Large glass flower anchored at bottom-left, cropped by canvas edges */
+    .flower--large {
+      left: -3%;
+      bottom: -5%;
+      width: 28%;
+      height: auto;
+      aspect-ratio: 270 / 240;
+    }
+
+    /* #1 Smaller 6-petal glass flower on the left */
+    .flower--small-top {
+      left: 3.5%;
+      top: 47%;
+      width: 5.4%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      opacity: 0.92;
+    }
+
+    /* #1 Smaller 12-petal glass flower lower-left */
+    .flower--small-mid {
+      left: 24.5%;
+      bottom: 10%;
+      width: 5.2%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      opacity: 0.9;
+    }
+
+    /* Bottom-right Korean greeting */
+    .greeting {
+      position: absolute;
+      right: 20px;
+      bottom: 20px;
+      z-index: 5;
+      text-align: right;
+      font-family: 'Arimo', 'Noto Sans KR', sans-serif;
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: 0.1px;
+      color: var(--ink);
+      opacity: 0;
+      animation: fadeOnly 400ms ease-out 700ms forwards;
+    }
+
+    .greeting span {
+      display: block;
+    }
+
+    @keyframes fadeOnly {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Responsive scaling below 1100px */
+    @media (max-width: 1100px) {
+      .canvas {
+        width: 90vw;
+        border-radius: 2vw;
+      }
+
+      .contact-link,
+      .greeting {
+        font-size: clamp(9px, 1.25vw, 11px);
+        line-height: 1.4;
+      }
+    }
+
+    /* Mobile layout at 600px and below */
+    @media (max-width: 600px) {
+      body {
+        min-height: 100vh;
+      }
+
+      .stage {
+        padding: 10px 10px 140px;
+      }
+
+      .canvas {
+        width: 94vw;
+        aspect-ratio: 1.28 / 1;
+        border-radius: 15px;
+      }
+
+      .contact-block {
+        top: 13px;
+        left: 13px;
+      }
+
+      .contact-link {
+        font-size: 8.5px;
+        line-height: 11px;
+        min-height: 16px;
+      }
+
+      .greeting {
+        right: 13px;
+        bottom: 13px;
+        font-size: 8.5px;
+        line-height: 12px;
+      }
+
+      .wordmark-row {
+        width: 88%;
+        gap: 3%;
+      }
+
+      .dash-line {
+        flex: 0 0 12%;
+      }
+
+      .wordmark {
+        font-size: 9.8vw;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .canvas,
+      .wordmark,
+      .orbit-ring,
+      .orbit-sparkle,
+      .contact-block,
+      .greeting,
+      .dash-line {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+
+      .wordmark {
+        letter-spacing: -0.02em;
+      }
+
+      .contact-link {
+        transition: color 150ms ease;
+      }
+
+      .contact-link::after,
+      .orbit-svg {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-ground" id="pageGround" aria-hidden="true"></div>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <main class="stage">
+    <section class="canvas" aria-label="곽지인 포트폴리오 커버">
+      <!-- Top-right delicate translucent blue curved arc lines -->
+      <svg class="top-right-arcs" viewBox="0 0 340 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#c5daf8" stop-opacity="0.18"/>
+            <stop offset="50%" stop-color="#a8c7f5" stop-opacity="0.48"/>
+            <stop offset="100%" stop-color="#c2c5f5" stop-opacity="0.22"/>
+          </linearGradient>
+        </defs>
+        <path d="M 45 -20 C 75 75, 215 65, 355 -15" stroke="url(#arcGrad)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M 55 35 C 95 130, 235 115, 360 35" stroke="url(#arcGrad)" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M 80 95 C 125 180, 255 165, 360 95" stroke="url(#arcGrad)" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M 115 155 C 165 220, 275 205, 360 148" stroke="url(#arcGrad)" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 165 205 C 215 245, 295 235, 360 192" stroke="url(#arcGrad)" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Top-left contact details -->
+      <header class="contact-block">
+        <a class="contact-link" href="mailto:kji79352898@gmail.com">kji79352898@gmail.com</a>
+        <a class="contact-link" href="mailto:jiin2898@naver.com">jiin2898@naver.com</a>
+        <a class="contact-link" href="tel:+821079352898">+82 10-7935-2898</a>
+      </header>
+
+      <!-- Centered PORTFOLIO. wordmark with flanking dashes, double orbit rings & sparkle -->
+      <div class="hero-center">
+        <div class="wordmark-row">
+          <span class="dash-line" aria-hidden="true"></span>
+          <div class="wordmark-wrap">
+            <h1 class="wordmark">PORTFOLIO.</h1>
+            <svg class="orbit-svg" viewBox="0 0 540 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="sparkleGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#a5c9f5"/>
+                  <stop offset="55%" stop-color="#d6e6fb"/>
+                  <stop offset="100%" stop-color="#bedbf9"/>
+                </radialGradient>
+              </defs>
+              <!-- Thin angled double elliptical orbit rings -->
+              <ellipse
+                class="orbit-ring orbit-ring--primary"
+                cx="266"
+                cy="132"
+                rx="218"
+                ry="62"
+                transform="rotate(-21 266 132)"
+              />
+              <ellipse
+                class="orbit-ring orbit-ring--secondary"
+                cx="269"
+                cy="134"
+                rx="222"
+                ry="56"
+                transform="rotate(-24 269 134)"
+              />
+              <!-- 4-point sparkle star at upper right of orbit -->
+              <path
+                class="orbit-sparkle"
+                d="M 442 42 C 443.5 64 449 71 470 73 C 449 75 443.5 82 442 104 C 440.5 82 435 75 414 73 C 435 71 440.5 64 442 42 Z"
+                fill="url(#sparkleGrad)"
+              />
+            </svg>
+          </div>
+          <span class="dash-line" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- Glossy 3D pastel-blue translucent glass flowers -->
+      <img
+        class="flower flower--large"
+        id="flowerLarge"
+        src="flower-0.webp"
+        alt="Large glossy 3D pastel-blue translucent glass flower cutout with plump glowing petals"
+        data-img="0"
+        data-ref-image="1"
+        width="270"
+        height="240"
+      >
+      <img
+        class="flower flower--small-top"
+        id="flowerSmallTop"
+        src="flower-1.webp"
+        alt="Small pale translucent pastel-blue six-petal glass blossom cutout"
+        data-img="1"
+        data-ref-image="1"
+        width="50"
+        height="50"
+      >
+      <img
+        class="flower flower--small-mid"
+        id="flowerSmallMid"
+        src="flower-2.webp"
+        alt="Small pale translucent pastel-blue twelve-petal glass blossom cutout"
+        data-img="1"
+        data-ref-image="1"
+        width="45"
+        height="45"
+      >
+
+      <!-- Bottom-right Korean greeting -->
+      <footer class="greeting">
+        <span>안녕하세요 :)</span>
+        <span>저는 곽지인입니다.</span>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      try {
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) return;
+
+        var pageGround = document.getElementById('pageGround');
+        var flowerLarge = document.getElementById('flowerLarge');
+        var flowerSmallTop = document.getElementById('flowerSmallTop');
+        var flowerSmallMid = document.getElementById('flowerSmallMid');
+
+        var ticking = false;
+
+        function updateScrollParallax() {
+          var scrollY = window.scrollY || window.pageYOffset || 0;
+          var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          var progress = Math.min(1, Math.max(0, scrollY / maxScroll));
+
+          if (pageGround) {
+            pageGround.style.transform = 'translate3d(0, ' + (-scrollY * 0.15).toFixed(2) + 'px, 0)';
+          }
+          if (flowerLarge) {
+            flowerLarge.style.transform = 'translate3d(0, ' + (-progress * 40).toFixed(2) + 'px, 0)';
+          }
+          if (flowerSmallTop) {
+            flowerSmallTop.style.transform = 'translate3d(0, ' + (-progress * 20).toFixed(2) + 'px, 0)';
+          }
+          if (flowerSmallMid) {
+            flowerSmallMid.style.transform = 'translate3d(0, ' + (-progress * 28).toFixed(2) + 'px, 0)';
+          }
+
+          ticking = false;
+        }
+
+        window.addEventListener('scroll', function () {
+          if (!ticking) {
+            window.requestAnimationFrame(updateScrollParallax);
+            ticking = true;
+          }
+        }, { passive: true });
+      } catch (e) {
+        // Keep page complete and visible if script fails
+      }
+    })();
+  </script>
+</body>
+</html>
