@@ -1,643 +1,643 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PORTFOLIO. — 곽지인</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600&family=Noto+Sans+KR:wght@400;500&family=Nunito+Sans:wght@900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --sky-blue: #a0c6fb;
-      --powder-blue: #c5d3f2;
-      --pale-lavender: #c7c2f5;
-      --canvas-bg: #ffffff;
-      --canvas-shadow: rgba(151, 188, 232, 0.19);
-      --ink: #8d949b;
-      --ink-hover: #78b6fa;
-      --word-start: #98c7f9;
-      --word-end: #a8b8fb;
-      --word-o: #a5c3f6;
-      --orbit: #b7d0f5;
-      --sparkle-center: #a5c9f5;
-      --sparkle-mid: #d6e6fb;
-      --sparkle-edge: #bedbf9;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PORTFOLIO. — 곽지인</title>
+<meta name="description" content="곽지인 포트폴리오 — 아토메이트, 커세어 × 폴아웃, 오버워치 × 르세라핌, 비가 갠 뒤.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --sky-50:#f5f9ff; --sky-100:#eaf3ff; --sky-200:#d6e6ff; --sky-300:#b9d2ff;
+  --peri:#5b7cfa; --peri-deep:#3f5bd9; --peri-soft:#8ea6ff;
+  --ink:#17203a; --ink-soft:#4b5878; --ink-faint:#7b87a8;
+  --card:#ffffff; --line:rgba(91,124,250,.16);
+  --radius:26px; --shadow:0 18px 50px -18px rgba(63,91,217,.28);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:84px}
+body{
+  margin:0; color:var(--ink); font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased; line-height:1.6;
+  background:
+    radial-gradient(1100px 620px at 8% -6%, #e6f1ff 0%, rgba(230,241,255,0) 60%),
+    radial-gradient(900px 560px at 96% 4%, #efe9ff 0%, rgba(239,233,255,0) 58%),
+    radial-gradient(1200px 800px at 50% 108%, #e3eeff 0%, rgba(227,238,255,0) 62%),
+    var(--sky-50);
+  background-attachment:fixed;
+}
+img{max-width:100%; display:block}
+a{color:inherit}
+::selection{background:#cddfff}
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+/* ---------- nav ---------- */
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:60;
+  background:rgba(246,250,255,.72); backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border-bottom:1px solid var(--line);
+  transition:box-shadow .25s ease, background .25s ease;
+}
+.nav.scrolled{box-shadow:0 10px 30px -18px rgba(63,91,217,.35); background:rgba(246,250,255,.86)}
+.nav-inner{max-width:var(--maxw); margin:0 auto; padding:0 24px; height:64px; display:flex; align-items:center; gap:20px}
+.brand{font-weight:800; letter-spacing:.04em; font-size:19px; text-decoration:none; color:var(--ink); white-space:nowrap}
+.brand span{color:var(--peri)}
+.nav-links{display:flex; align-items:center; gap:4px; margin-left:auto; flex-wrap:wrap; justify-content:flex-end}
+.nav-links a{
+  text-decoration:none; font-size:11.5px; font-weight:600; letter-spacing:.14em; color:var(--ink-soft);
+  padding:8px 11px; border-radius:999px; transition:color .18s, background .18s;
+}
+.nav-links a:hover{color:var(--peri-deep); background:rgba(91,124,250,.09)}
+.nav-links a.active{color:#fff; background:var(--peri); box-shadow:0 6px 16px -6px rgba(91,124,250,.7)}
+.menu-btn{display:none; margin-left:auto; width:40px; height:40px; border-radius:12px; border:1px solid var(--line); background:#fff; cursor:pointer; align-items:center; justify-content:center; flex-direction:column; gap:5px}
+.menu-btn i{display:block; width:18px; height:2px; border-radius:2px; background:var(--ink); transition:transform .2s, opacity .2s}
+@media (max-width:960px){
+  .menu-btn{display:flex}
+  .nav-links{
+    position:absolute; top:64px; left:0; right:0; display:none; flex-direction:column; align-items:stretch; gap:2px;
+    padding:10px 18px 18px; background:rgba(246,250,255,.97); border-bottom:1px solid var(--line); box-shadow:0 24px 40px -22px rgba(63,91,217,.45);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{font-size:13px; padding:12px 14px; letter-spacing:.12em}
+  .nav.open .menu-btn i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav.open .menu-btn i:nth-child(2){opacity:0}
+  .nav.open .menu-btn i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
 
-    html {
-      background-color: var(--powder-blue);
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
+/* ---------- layout ---------- */
+main{display:block}
+section{max-width:var(--maxw); margin:0 auto; padding:96px 24px 24px}
+.eyebrow{display:inline-flex; align-items:center; gap:10px; font-size:12px; font-weight:700; letter-spacing:.2em; color:var(--peri-deep); text-transform:uppercase}
+.eyebrow::before{content:""; display:block; width:26px; height:2px; border-radius:2px; background:var(--peri)}
+h2.title{font-size:clamp(30px,4.6vw,52px); line-height:1.08; margin:14px 0 10px; letter-spacing:-.02em; font-weight:800}
+h2.title .ko{display:block; font-size:.42em; font-weight:600; letter-spacing:.02em; color:var(--ink-soft); margin-top:10px}
+.desc{max-width:680px; color:var(--ink-soft); font-size:16px; margin:0 0 26px}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 28px}
+.chip{font-size:12px; font-weight:600; color:var(--peri-deep); background:rgba(91,124,250,.1); border:1px solid rgba(91,124,250,.18); padding:5px 12px; border-radius:999px}
+.chip.dark{color:#fff; background:var(--ink); border-color:transparent}
 
-    body {
-      position: relative;
-      min-height: 1400px;
-      width: 100%;
-      overflow-x: hidden;
-      font-family: 'Arimo', 'Noto Sans KR', sans-serif;
-      color: var(--ink);
-      background-color: var(--powder-blue);
-    }
+/* reveal */
+.reveal{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1; transform:none}
+@media (prefers-reduced-motion:reduce){ .reveal{opacity:1; transform:none; transition:none} html{scroll-behavior:auto} }
 
-    /* Dreamy grainy pastel sky-blue to lavender gradient ground */
-    .page-ground {
-      position: fixed;
-      inset: -12% 0 -24% 0;
-      z-index: 0;
-      pointer-events: none;
-      background-color: var(--powder-blue);
-      background-image:
-        radial-gradient(ellipse 72% 65% at 8% 12%, rgba(160, 198, 251, 0.95) 0%, rgba(160, 198, 251, 0) 68%),
-        radial-gradient(ellipse 68% 72% at 94% 22%, rgba(199, 194, 245, 0.92) 0%, rgba(199, 194, 245, 0) 70%),
-        radial-gradient(ellipse 80% 60% at 50% 92%, rgba(160, 198, 251, 0.85) 0%, rgba(197, 211, 242, 0) 72%),
-        linear-gradient(100deg, #a0c6fb 0%, #c5d3f2 48%, #c7c2f5 100%);
-      will-change: transform;
-    }
+/* ---------- hero ---------- */
+.hero{
+  max-width:none; padding:0; position:relative; overflow:hidden;
+  padding-top:64px;
+  min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:
+    radial-gradient(800px 480px at 18% 22%, #e8f2ff 0%, rgba(232,242,255,0) 65%),
+    radial-gradient(760px 500px at 84% 30%, #eae4ff 0%, rgba(234,228,255,0) 62%),
+    linear-gradient(180deg, #f7fbff 0%, #e9f2ff 58%, #dfecff 100%);
+}
+.hero-inner{width:100%; max-width:1180px; padding:44px 24px 20px; margin:0 auto; display:flex; flex-direction:column; align-items:center; text-align:center}
+.hero-slide{width:min(1080px,100%); border-radius:24px; overflow:hidden; box-shadow:0 40px 80px -30px rgba(63,91,217,.45), 0 0 0 1px rgba(255,255,255,.7); cursor:zoom-in; background:#fff}
+.hero-slide img{width:100%; aspect-ratio:16/9; object-fit:cover}
+.hero-actions{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:28px}
+.btn{
+  display:inline-flex; align-items:center; gap:9px; text-decoration:none; font-size:14px; font-weight:700; letter-spacing:.01em;
+  padding:13px 20px; border-radius:999px; border:1px solid transparent; transition:transform .18s ease, box-shadow .18s ease, background .18s ease; cursor:pointer;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--peri); color:#fff; box-shadow:0 14px 28px -12px rgba(91,124,250,.8)}
+.btn.ghost{background:rgba(255,255,255,.75); color:var(--ink); border-color:var(--line); box-shadow:0 10px 24px -16px rgba(63,91,217,.5)}
+.btn.ghost:hover{background:#fff}
+.btn svg{width:17px; height:17px; flex:0 0 auto}
+.scroll-cue{margin-top:26px; display:inline-flex; flex-direction:column; align-items:center; gap:8px; font-size:11px; letter-spacing:.28em; color:var(--ink-faint); text-decoration:none; font-weight:700}
+.scroll-cue span{width:1px; height:34px; background:linear-gradient(180deg,var(--peri-soft),rgba(142,166,255,0)); display:block; animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.55); transform-origin:top; opacity:.5} 50%{transform:scaleY(1); opacity:1}}
 
-    /* Subtle tactile film grain over the pastel gradient border */
-    .page-grain {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0.28;
-      mix-blend-mode: soft-light;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-      background-size: 220px 220px;
-    }
+/* ---------- intro / contents feature slides ---------- */
+.feature-slide{
+  border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); border:1px solid rgba(255,255,255,.9); cursor:zoom-in; background:#fff;
+}
+.feature-slide img{width:100%; aspect-ratio:16/9; object-fit:cover}
+.zoom-hint{display:flex; align-items:center; gap:8px; margin-top:12px; font-size:12px; color:var(--ink-faint); font-weight:600}
 
-    /* Main stage */
-    .stage {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      padding: 16px 16px 320px;
-    }
+/* contents cards */
+.cards{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:26px}
+@media (max-width:760px){ .cards{grid-template-columns:1fr} }
+.card{
+  position:relative; display:flex; gap:16px; align-items:flex-start; text-decoration:none; color:inherit;
+  background:rgba(255,255,255,.8); border:1px solid var(--line); border-radius:22px; padding:20px 22px;
+  box-shadow:0 16px 36px -26px rgba(63,91,217,.45); transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.card:hover{transform:translateY(-4px); border-color:rgba(91,124,250,.4); box-shadow:0 26px 46px -26px rgba(63,91,217,.55)}
+.card .no{font-family:"Cormorant Garamond",serif; font-size:36px; line-height:1; color:var(--peri); font-weight:600; min-width:52px}
+.card h3{margin:0 0 4px; font-size:18px; letter-spacing:-.01em}
+.card p{margin:0; font-size:13.5px; color:var(--ink-soft)}
+.card .meta{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
+.card .meta span{font-size:11.5px; font-weight:600; color:var(--peri-deep); background:rgba(91,124,250,.1); padding:3px 9px; border-radius:999px}
+.card .arrow{position:absolute; right:18px; top:18px; color:var(--peri); font-size:18px; opacity:.55; transition:transform .2s}
+.card:hover .arrow{transform:translate(3px,-3px); opacity:1}
 
-    /* White rounded-rectangle canvas */
-    .canvas {
-      position: relative;
-      width: 968px;
-      max-width: 100%;
-      aspect-ratio: 968 / 640;
-      background: var(--canvas-bg);
-      border-radius: 22px;
-      box-shadow: 0 20px 35px var(--canvas-shadow);
-      overflow: hidden;
-      opacity: 0;
-      transform: translateY(24px);
-      animation: canvasSettle 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+/* ---------- deck ---------- */
+.deck-block{margin-top:34px}
+.deck-label{display:flex; align-items:center; gap:10px; margin:0 0 12px; font-size:13px; font-weight:700; letter-spacing:.12em; color:var(--ink-soft); text-transform:uppercase}
+.deck-label b{color:var(--peri-deep)}
+.deck-label::after{content:""; height:1px; flex:1; background:var(--line)}
+.deck{background:rgba(255,255,255,.62); border:1px solid var(--line); border-radius:26px; padding:16px; box-shadow:0 22px 46px -32px rgba(63,91,217,.5); backdrop-filter:blur(6px)}
+.stage{position:relative; border-radius:18px; overflow:hidden; background:#eef4ff}
+.stage img{width:100%; aspect-ratio:16/9; object-fit:contain; cursor:zoom-in; background:#f2f7ff}
+.stage .hit{position:absolute; inset:0; background:none; border:none; padding:0; cursor:zoom-in}
+.stage .ctrl{
+  position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:50%;
+  border:1px solid rgba(255,255,255,.7); background:rgba(23,32,58,.5); color:#fff; font-size:20px; line-height:1; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; backdrop-filter:blur(6px); transition:background .18s, transform .18s, opacity .18s; z-index:2;
+}
+.stage .ctrl:hover{background:rgba(63,91,217,.85); transform:translateY(-50%) scale(1.06)}
+.stage .ctrl.prev{left:12px} .stage .ctrl.next{right:12px}
+.stage .ctrl:disabled{opacity:.28; cursor:default}
+.pill{
+  position:absolute; left:14px; bottom:12px; background:rgba(23,32,58,.55); color:#fff; font-size:11.5px; font-weight:600;
+  letter-spacing:.08em; padding:5px 11px; border-radius:999px; backdrop-filter:blur(6px); z-index:2;
+}
+.pill.right{left:auto; right:14px; background:rgba(91,124,250,.85)}
+.filmstrip{display:flex; gap:10px; overflow-x:auto; padding:14px 2px 4px; scroll-snap-type:x proximity; scrollbar-width:thin}
+.filmstrip::-webkit-scrollbar{height:8px}
+.filmstrip::-webkit-scrollbar-thumb{background:rgba(91,124,250,.28); border-radius:999px}
+.thumb{
+  position:relative; flex:0 0 auto; width:138px; aspect-ratio:16/9; padding:0; border-radius:11px; overflow:hidden; cursor:pointer;
+  border:2px solid transparent; background:#eef4ff; scroll-snap-align:center; transition:border-color .15s, transform .15s, box-shadow .15s;
+}
+.thumb img{width:100%; height:100%; object-fit:cover}
+.thumb:hover{transform:translateY(-2px)}
+.thumb.active{border-color:var(--peri); box-shadow:0 0 0 4px rgba(91,124,250,.18)}
+.thumb .n{position:absolute; right:5px; bottom:5px; font-size:10px; font-weight:700; color:#fff; background:rgba(23,32,58,.62); padding:1px 6px; border-radius:6px}
+.thumb.dim{opacity:.55}
+.deck .hint{margin:10px 4px 2px; font-size:12px; color:var(--ink-faint); font-weight:600; display:flex; gap:14px; flex-wrap:wrap}
+@media (max-width:600px){ .thumb{width:112px} .stage .ctrl{width:36px; height:36px; font-size:17px} }
 
-    @keyframes canvasSettle {
-      0% {
-        opacity: 0;
-        transform: translateY(24px);
-        box-shadow: 0 8px 18px rgba(151, 188, 232, 0.08);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-        box-shadow: 0 20px 35px var(--canvas-shadow);
-      }
-    }
+/* ---------- more work (small decks) ---------- */
+.subgrid{display:grid; gap:8px}
 
-    /* Top-right delicate translucent blue curved arc lines */
-    .top-right-arcs {
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 34%;
-      height: 44%;
-      pointer-events: none;
-      z-index: 1;
-    }
+/* ---------- contact ---------- */
+#contact{padding-bottom:40px}
+.contact-wrap{display:grid; grid-template-columns:1.05fr .95fr; gap:26px; align-items:center; margin-top:24px}
+@media (max-width:860px){ .contact-wrap{grid-template-columns:1fr} }
+.contact-card{background:rgba(255,255,255,.8); border:1px solid var(--line); border-radius:26px; padding:28px; box-shadow:var(--shadow)}
+.contact-card h3{margin:0 0 6px; font-size:22px; letter-spacing:-.01em}
+.contact-card p{margin:0 0 20px; color:var(--ink-soft); font-size:14.5px}
+.contact-list{display:flex; flex-direction:column; gap:10px}
+.contact-list a{
+  display:flex; align-items:center; justify-content:space-between; gap:12px; text-decoration:none;
+  padding:14px 16px; border-radius:16px; border:1px solid var(--line); background:#fff; font-weight:700; font-size:14.5px;
+  transition:border-color .18s, transform .18s, box-shadow .18s;
+}
+.contact-list a:hover{border-color:rgba(91,124,250,.5); transform:translateX(4px); box-shadow:0 12px 24px -18px rgba(63,91,217,.6)}
+.contact-list small{display:block; font-weight:500; font-size:12px; color:var(--ink-faint); letter-spacing:.02em; margin-top:2px}
+.contact-list em{font-style:normal; color:var(--peri-deep); font-size:12px; letter-spacing:.1em; white-space:nowrap}
+footer{max-width:var(--maxw); margin:56px auto 0; padding:26px 24px 44px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; color:var(--ink-faint); font-size:12.5px; letter-spacing:.06em}
+footer b{color:var(--ink); letter-spacing:.14em}
 
-    /* Top-left contact details */
-    .contact-block {
-      position: absolute;
-      top: 20px;
-      left: 20px;
-      max-width: 230px;
-      z-index: 5;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      opacity: 0;
-      animation: fadeOnly 400ms ease-out 700ms forwards;
-    }
-
-    .contact-link {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      min-height: 20px;
-      font-family: 'Arimo', sans-serif;
-      font-size: 11px;
-      line-height: 15px;
-      font-weight: 600;
-      letter-spacing: 0.1px;
-      color: var(--ink);
-      text-decoration: none;
-      transition: color 180ms ease;
-    }
-
-    .contact-link + .contact-link {
-      margin-top: 2px;
-    }
-
-    .contact-link::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: 2px;
-      width: 100%;
-      height: 1px;
-      background-color: var(--ink-hover);
-      transform: scaleX(0);
-      transform-origin: left center;
-      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .contact-link:hover,
-    .contact-link:focus-visible {
-      color: var(--ink-hover);
-      outline: none;
-    }
-
-    .contact-link:hover::after,
-    .contact-link:focus-visible::after {
-      transform: scaleX(1);
-    }
-
-    .contact-link:active {
-      color: var(--ink);
-      transition: color 120ms ease;
-    }
-
-    /* Centerpiece: Wordmark + Dashes + Orbit Rings + Sparkle */
-    .hero-center {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 4;
-      pointer-events: none;
-    }
-
-    .wordmark-row {
-      position: relative;
-      width: 82%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4.5%;
-      pointer-events: auto;
-    }
-
-    .dash-line {
-      flex: 0 0 18%;
-      height: 2px;
-      background-image: repeating-linear-gradient(
-        to right,
-        rgba(141, 148, 155, 0.55) 0px,
-        rgba(141, 148, 155, 0.55) 5px,
-        transparent 5px,
-        transparent 11px
-      );
-      opacity: 0;
-      animation: fadeOnly 400ms ease-out 700ms forwards;
-    }
-
-    .wordmark-wrap {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px 12px;
-      cursor: default;
-    }
-
-    .wordmark {
-      position: relative;
-      z-index: 2;
-      font-family: 'Nunito Sans', sans-serif;
-      font-weight: 900;
-      font-size: clamp(32px, 6.2vw, 66px);
-      line-height: 1;
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
-      user-select: none;
-      background: linear-gradient(120deg, var(--word-start) 0%, #a5c3f6 52%, var(--word-end) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      opacity: 0;
-      animation: wordmarkArrive 800ms cubic-bezier(0.22, 1, 0.36, 1) 300ms forwards;
-      transition: filter 250ms ease;
-    }
-
-    .wordmark-wrap:hover .wordmark {
-      filter: hue-rotate(6deg) saturate(1.08);
-    }
-
-    @keyframes wordmarkArrive {
-      0% {
-        opacity: 0;
-        letter-spacing: 0.02em;
-      }
-      100% {
-        opacity: 1;
-        letter-spacing: -0.02em;
-      }
-    }
-
-    /* Orbit rings & sparkle SVG wrapping around the wordmark */
-    .orbit-svg {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 118%;
-      height: 235%;
-      transform: translate(-50%, -50%);
-      overflow: visible;
-      pointer-events: none;
-      z-index: 3;
-      transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .wordmark-wrap:hover .orbit-svg {
-      transform: translate(-50%, -50%) rotate(1deg);
-    }
-
-    .orbit-ring {
-      fill: none;
-      stroke: var(--orbit);
-      stroke-width: 1.25;
-      stroke-linecap: round;
-      stroke-dasharray: 1200;
-      stroke-dashoffset: 1200;
-    }
-
-    .orbit-ring--primary {
-      animation: drawOrbit 1100ms cubic-bezier(0.32, 0.08, 0.24, 1) 500ms forwards;
-    }
-
-    .orbit-ring--secondary {
-      stroke-opacity: 0.8;
-      animation: drawOrbit 1100ms cubic-bezier(0.32, 0.08, 0.24, 1) 620ms forwards;
-    }
-
-    @keyframes drawOrbit {
-      to {
-        stroke-dashoffset: 0;
-      }
-    }
-
-    .orbit-sparkle {
-      transform-box: fill-box;
-      transform-origin: center;
-      opacity: 0;
-      transform: scale(0.8);
-      animation: sparkleGlow 500ms cubic-bezier(0.22, 1, 0.36, 1) 1400ms forwards;
-    }
-
-    @keyframes sparkleGlow {
-      0% {
-        opacity: 0;
-        transform: scale(0.8);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    /* Translucent 3D glass flowers */
-    .flower {
-      position: absolute;
-      pointer-events: none;
-      object-fit: contain;
-      user-select: none;
-      z-index: 3;
-      will-change: transform;
-      filter: drop-shadow(0 6px 14px rgba(151, 188, 232, 0.14));
-    }
-
-    /* #0 Large glass flower anchored at bottom-left, cropped by canvas edges */
-    .flower--large {
-      left: -3%;
-      bottom: -5%;
-      width: 28%;
-      height: auto;
-      aspect-ratio: 270 / 240;
-    }
-
-    /* #1 Smaller 6-petal glass flower on the left */
-    .flower--small-top {
-      left: 3.5%;
-      top: 47%;
-      width: 5.4%;
-      height: auto;
-      aspect-ratio: 1 / 1;
-      opacity: 0.92;
-    }
-
-    /* #1 Smaller 12-petal glass flower lower-left */
-    .flower--small-mid {
-      left: 24.5%;
-      bottom: 10%;
-      width: 5.2%;
-      height: auto;
-      aspect-ratio: 1 / 1;
-      opacity: 0.9;
-    }
-
-    /* Bottom-right Korean greeting */
-    .greeting {
-      position: absolute;
-      right: 20px;
-      bottom: 20px;
-      z-index: 5;
-      text-align: right;
-      font-family: 'Arimo', 'Noto Sans KR', sans-serif;
-      font-size: 11px;
-      line-height: 16px;
-      font-weight: 600;
-      letter-spacing: 0.1px;
-      color: var(--ink);
-      opacity: 0;
-      animation: fadeOnly 400ms ease-out 700ms forwards;
-    }
-
-    .greeting span {
-      display: block;
-    }
-
-    @keyframes fadeOnly {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    /* Responsive scaling below 1100px */
-    @media (max-width: 1100px) {
-      .canvas {
-        width: 90vw;
-        border-radius: 2vw;
-      }
-
-      .contact-link,
-      .greeting {
-        font-size: clamp(9px, 1.25vw, 11px);
-        line-height: 1.4;
-      }
-    }
-
-    /* Mobile layout at 600px and below */
-    @media (max-width: 600px) {
-      body {
-        min-height: 100vh;
-      }
-
-      .stage {
-        padding: 10px 10px 140px;
-      }
-
-      .canvas {
-        width: 94vw;
-        aspect-ratio: 1.28 / 1;
-        border-radius: 15px;
-      }
-
-      .contact-block {
-        top: 13px;
-        left: 13px;
-      }
-
-      .contact-link {
-        font-size: 8.5px;
-        line-height: 11px;
-        min-height: 16px;
-      }
-
-      .greeting {
-        right: 13px;
-        bottom: 13px;
-        font-size: 8.5px;
-        line-height: 12px;
-      }
-
-      .wordmark-row {
-        width: 88%;
-        gap: 3%;
-      }
-
-      .dash-line {
-        flex: 0 0 12%;
-      }
-
-      .wordmark {
-        font-size: 9.8vw;
-      }
-    }
-
-    /* Reduced motion */
-    @media (prefers-reduced-motion: reduce) {
-      .canvas,
-      .wordmark,
-      .orbit-ring,
-      .orbit-sparkle,
-      .contact-block,
-      .greeting,
-      .dash-line {
-        animation: none !important;
-        opacity: 1 !important;
-        transform: none !important;
-        stroke-dashoffset: 0 !important;
-      }
-
-      .wordmark {
-        letter-spacing: -0.02em;
-      }
-
-      .contact-link {
-        transition: color 150ms ease;
-      }
-
-      .contact-link::after,
-      .orbit-svg {
-        transition: none;
-      }
-    }
-  </style>
+/* ---------- lightbox ---------- */
+.lb{position:fixed; inset:0; z-index:120; background:rgba(10,15,38,.94); backdrop-filter:blur(10px); display:none; align-items:center; justify-content:center; flex-direction:column}
+.lb.open{display:flex}
+.lb img{max-width:94vw; max-height:80vh; border-radius:14px; box-shadow:0 30px 80px rgba(0,0,0,.6); background:#fff}
+.lb-bar{margin-top:16px; display:flex; align-items:center; gap:16px; color:#e6edff; font-size:13.5px; font-weight:600; letter-spacing:.06em}
+.lb-bar .cnt{opacity:.8}
+.lb-x, .lb-nav{position:absolute; border:none; cursor:pointer; color:#fff; background:rgba(255,255,255,.12); backdrop-filter:blur(6px); transition:background .18s, transform .18s}
+.lb-x{top:18px; right:20px; width:44px; height:44px; border-radius:50%; font-size:22px; line-height:1}
+.lb-nav{top:50%; transform:translateY(-50%); width:50px; height:50px; border-radius:50%; font-size:22px; line-height:1}
+.lb-nav:hover{background:rgba(91,124,250,.75)}
+.lb-prev{left:16px} .lb-next{right:16px}
+.lb-x:hover{background:rgba(91,124,250,.75)}
+.lb-nav[hidden]{display:none}
+@media (max-width:600px){ .lb-nav{width:40px; height:40px} .lb-prev{left:6px} .lb-next{right:6px} }
+</style>
 </head>
 <body>
-  <div class="page-ground" id="pageGround" aria-hidden="true"></div>
-  <div class="page-grain" aria-hidden="true"></div>
 
-  <main class="stage">
-    <section class="canvas" aria-label="곽지인 포트폴리오 커버">
-      <!-- Top-right delicate translucent blue curved arc lines -->
-      <svg class="top-right-arcs" viewBox="0 0 340 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-          <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#c5daf8" stop-opacity="0.18"/>
-            <stop offset="50%" stop-color="#a8c7f5" stop-opacity="0.48"/>
-            <stop offset="100%" stop-color="#c2c5f5" stop-opacity="0.22"/>
-          </linearGradient>
-        </defs>
-        <path d="M 45 -20 C 75 75, 215 65, 355 -15" stroke="url(#arcGrad)" stroke-width="5" stroke-linecap="round"/>
-        <path d="M 55 35 C 95 130, 235 115, 360 35" stroke="url(#arcGrad)" stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M 80 95 C 125 180, 255 165, 360 95" stroke="url(#arcGrad)" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M 115 155 C 165 220, 275 205, 360 148" stroke="url(#arcGrad)" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M 165 205 C 215 245, 295 235, 360 192" stroke="url(#arcGrad)" stroke-width="1.5" stroke-linecap="round"/>
-      </svg>
+<header class="nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">PORTFOLIO<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i><i></i></button>
+    <nav class="nav-links" id="navLinks" aria-label="주요 섹션">
+      <a href="#introduce">INTRODUCE</a>
+      <a href="#contents">CONTENTS</a>
+      <a href="#atomate">ATOMATE</a>
+      <a href="#corsair">CORSAIR</a>
+      <a href="#overwatch">OVERWATCH</a>
+      <a href="#rainy">RAINY</a>
+      <a href="#more">MORE</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </div>
+</header>
 
-      <!-- Top-left contact details -->
-      <header class="contact-block">
-        <a class="contact-link" href="mailto:kji79352898@gmail.com">kji79352898@gmail.com</a>
-        <a class="contact-link" href="mailto:jiin2898@naver.com">jiin2898@naver.com</a>
-        <a class="contact-link" href="tel:+821079352898">+82 10-7935-2898</a>
-      </header>
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <figure class="hero-slide reveal in" id="coverSlide" title="표지 — 클릭해서 크게 보기">
+        <img src="cover.webp" width="1920" height="1080" alt="곽지인 포트폴리오 표지 — PORTFOLIO.">
+      </figure>
+      <div class="hero-actions">
+        <a class="btn primary" href="mailto:kji79352898@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+          이메일 보내기
+        </a>
+        <a class="btn ghost" href="mailto:jiin2898@naver.com">네이버 메일</a>
+        <a class="btn ghost" href="tel:+821079352898">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.4 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+          010-7935-2898
+        </a>
+      </div>
+      <a class="scroll-cue" href="#introduce" aria-label="아래로 스크롤">SCROLL<span></span></a>
+    </div>
+  </section>
 
-      <!-- Centered PORTFOLIO. wordmark with flanking dashes, double orbit rings & sparkle -->
-      <div class="hero-center">
-        <div class="wordmark-row">
-          <span class="dash-line" aria-hidden="true"></span>
-          <div class="wordmark-wrap">
-            <h1 class="wordmark">PORTFOLIO.</h1>
-            <svg class="orbit-svg" viewBox="0 0 540 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <defs>
-                <radialGradient id="sparkleGrad" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#a5c9f5"/>
-                  <stop offset="55%" stop-color="#d6e6fb"/>
-                  <stop offset="100%" stop-color="#bedbf9"/>
-                </radialGradient>
-              </defs>
-              <!-- Thin angled double elliptical orbit rings -->
-              <ellipse
-                class="orbit-ring orbit-ring--primary"
-                cx="266"
-                cy="132"
-                rx="218"
-                ry="62"
-                transform="rotate(-21 266 132)"
-              />
-              <ellipse
-                class="orbit-ring orbit-ring--secondary"
-                cx="269"
-                cy="134"
-                rx="222"
-                ry="56"
-                transform="rotate(-24 269 134)"
-              />
-              <!-- 4-point sparkle star at upper right of orbit -->
-              <path
-                class="orbit-sparkle"
-                d="M 442 42 C 443.5 64 449 71 470 73 C 449 75 443.5 82 442 104 C 440.5 82 435 75 414 73 C 435 71 440.5 64 442 42 Z"
-                fill="url(#sparkleGrad)"
-              />
-            </svg>
-          </div>
-          <span class="dash-line" aria-hidden="true"></span>
+  <!-- INTRODUCE -->
+  <section id="introduce">
+    <span class="eyebrow reveal">INTRODUCE</span>
+    <h2 class="title reveal">자기소개<span class="ko">곽지인 · Designer</span></h2>
+    <figure class="feature-slide reveal" data-lightbox="intro.webp" data-caption="자기소개" title="클릭해서 크게 보기">
+      <img src="intro.webp" width="1920" height="1080" loading="lazy" alt="자기소개 슬라이드">
+    </figure>
+    <div class="zoom-hint">클릭하면 크게 볼 수 있어요</div>
+  </section>
+
+  <!-- CONTENTS -->
+  <section id="contents">
+    <span class="eyebrow reveal">CONTENTS</span>
+    <h2 class="title reveal">목차<span class="ko">Contents</span></h2>
+    <figure class="feature-slide reveal" data-lightbox="contents.webp" data-caption="목차" title="클릭해서 크게 보기">
+      <img src="contents.webp" width="1920" height="1080" loading="lazy" alt="목차 슬라이드">
+    </figure>
+    <div class="zoom-hint">클릭하면 크게 볼 수 있어요</div>
+
+    <div class="cards">
+      <a class="card reveal" href="#atomate">
+        <span class="no">01</span>
+        <div>
+          <h3>아토메이트 · ATOMATE</h3>
+          <p>아토피 관리를 꾸준히 유도하는 재밌고 간편한 관리 루틴 앱</p>
+          <div class="meta"><span>UX/UI 디자인 14 Slides</span><span>모바일 앱 디자인 14 Slides</span></div>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card reveal" href="#corsair">
+        <span class="no">02</span>
+        <div>
+          <h3>커세어 × 폴아웃 · CORSAIR × FALLOUT</h3>
+          <p>커세어 x 폴아웃의 콜라보 제품들과 다양한 정보를 소개하는 반응형 웹페이지 디자인</p>
+          <div class="meta"><span>반응형 웹 디자인 8 Slides</span></div>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card reveal" href="#overwatch">
+        <span class="no">03</span>
+        <div>
+          <h3>오버워치 × 르세라핌 · OVERWATCH × LE SSERAFIM</h3>
+          <p>오버워치 × 르세라핌의 콜라보 콘텐츠와 이벤트 혜택을 소개하는 웹 프로모션을 디자인</p>
+          <div class="meta"><span>웹 프로모션 디자인 9 Slides</span></div>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card reveal" href="#rainy">
+        <span class="no">04</span>
+        <div>
+          <h3>비가 갠 뒤 · AFTER THE RAIN</h3>
+          <p>비가 내릴 때, 비가 갠 후의 상황을 테마로 한 홈스크린 &amp; 앱 아이콘 디자인 입니다.</p>
+          <div class="meta"><span>모바일 홈스크린 &amp; 앱 아이콘 3 Slides</span></div>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card reveal" href="#more">
+        <span class="no">＋</span>
+        <div>
+          <h3>더 많은 작업 · MORE WORK</h3>
+          <p>모션그래픽, 캐릭터 디자인, 브랜드 디자인</p>
+          <div class="meta"><span>모션그래픽 4 Slides</span><span>캐릭터 디자인 5 Slides</span><span>브랜드 디자인 4 Slides</span></div>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card reveal" href="#contact">
+        <span class="no">✉</span>
+        <div>
+          <h3>연락하기 · CONTACT</h3>
+          <p>kji79352898@gmail.com · jiin2898@naver.com · 010-7935-2898</p>
+          <div class="meta"><span>Thank you.</span></div>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 01 ATOMATE -->
+  <section id="atomate">
+    <span class="eyebrow reveal">01 · Mobile App Design</span>
+    <h2 class="title reveal">ATOMATE<span class="ko">아토메이트 — 아토피 관리 루틴 앱</span></h2>
+    <p class="desc reveal">아토피 관리를 꾸준히 유도하는 재밌고 간편한 관리 루틴 앱.<br>UX/UI 리서치부터 정보구조·스타일 가이드·와이어프레임, 그리고 최종 모바일 앱 디자인까지 28장의 슬라이드로 담았습니다.</p>
+    <div class="chips reveal"><span class="chip">UX/UI 디자인 · 14 Slides</span><span class="chip">모바일 앱 디자인 · 14 Slides</span><span class="chip dark">1920 × 1080</span></div>
+
+    <div class="deck-block reveal">
+      <div class="deck-label"><b>Part 1</b> · 모바일 앱 디자인 <span>app-01 – app-14</span></div>
+      <div class="deck" data-deck="atomate-app"></div>
+    </div>
+
+    <div class="deck-block reveal">
+      <div class="deck-label"><b>Part 2</b> · UX/UI 디자인 <span>uxui-01 – uxui-14</span></div>
+      <div class="deck" data-deck="atomate-uxui"></div>
+    </div>
+  </section>
+
+  <!-- 02 CORSAIR -->
+  <section id="corsair">
+    <span class="eyebrow reveal">02 · Responsive Web Design</span>
+    <h2 class="title reveal">CORSAIR × FALLOUT<span class="ko">커세어 × 폴아웃 — 반응형 웹페이지</span></h2>
+    <p class="desc reveal">커세어 x 폴아웃의 콜라보 제품들과 다양한 정보를 소개하는 반응형 웹페이지 디자인.</p>
+    <div class="chips reveal"><span class="chip">반응형 웹 디자인 · 8 Slides</span></div>
+    <div class="deck-block reveal"><div class="deck" data-deck="corsair"></div></div>
+  </section>
+
+  <!-- 03 OVERWATCH -->
+  <section id="overwatch">
+    <span class="eyebrow reveal">03 · Web Promotion Design</span>
+    <h2 class="title reveal">OVERWATCH × LE SSERAFIM<span class="ko">오버워치 × 르세라핌 — 웹 프로모션</span></h2>
+    <p class="desc reveal">오버워치 × 르세라핌의 콜라보 콘텐츠와 이벤트 혜택을 소개하는 웹 프로모션을 디자인.</p>
+    <div class="chips reveal"><span class="chip">웹 프로모션 디자인 · 9 Slides</span></div>
+    <div class="deck-block reveal"><div class="deck" data-deck="overwatch"></div></div>
+  </section>
+
+  <!-- 04 RAINY -->
+  <section id="rainy">
+    <span class="eyebrow reveal">04 · Mobile Homescreen &amp; App Icon</span>
+    <h2 class="title reveal">AFTER THE RAIN<span class="ko">비가 갠 뒤 — 홈스크린 &amp; 앱 아이콘</span></h2>
+    <p class="desc reveal">비가 내릴 때, 비가 갠 후의 상황을 테마로 한 홈스크린 &amp; 앱 아이콘 디자인 입니다.</p>
+    <div class="chips reveal"><span class="chip">모바일 홈스크린 &amp; 앱 아이콘 · 3 Slides</span></div>
+    <div class="deck-block reveal"><div class="deck" data-deck="rainy"></div></div>
+  </section>
+
+  <!-- MORE -->
+  <section id="more">
+    <span class="eyebrow reveal">MORE WORK</span>
+    <h2 class="title reveal">MOTION · CHARACTER · BRAND<span class="ko">모션그래픽 · 캐릭터 디자인 · 브랜드 디자인</span></h2>
+    <p class="desc reveal">포트폴리오에 담긴 또 다른 작업들 — 모션그래픽, 아토프렌즈 캐릭터 디자인, 브랜드 디자인.</p>
+
+    <div class="deck-block reveal">
+      <div class="deck-label"><b>Motion</b> · 모션그래픽 <span>motion-01 – motion-04</span></div>
+      <div class="deck" data-deck="motion"></div>
+    </div>
+    <div class="deck-block reveal">
+      <div class="deck-label"><b>Character</b> · 캐릭터 디자인 <span>character-01 – character-05</span></div>
+      <div class="deck" data-deck="character"></div>
+    </div>
+    <div class="deck-block reveal">
+      <div class="deck-label"><b>Brand</b> · 브랜드 디자인 <span>brand-01 – brand-04</span></div>
+      <div class="deck" data-deck="brand"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <span class="eyebrow reveal">CONTACT</span>
+    <h2 class="title reveal">THANK YOU.<span class="ko">함께 이야기해요 :)</span></h2>
+    <div class="contact-wrap">
+      <figure class="feature-slide reveal" data-lightbox="ending.webp" data-caption="Thank you." title="클릭해서 크게 보기">
+        <img src="ending.webp" width="1920" height="1080" loading="lazy" alt="Thank you. 엔딩 슬라이드">
+      </figure>
+      <div class="contact-card reveal">
+        <h3>연락하기</h3>
+        <p>이메일이나 전화로 편하게 연락 주세요.</p>
+        <div class="contact-list">
+          <a href="mailto:kji79352898@gmail.com"><span>kji79352898@gmail.com<small>지메일</small></span><em>MAIL ↗</em></a>
+          <a href="mailto:jiin2898@naver.com"><span>jiin2898@naver.com<small>네이버 메일</small></span><em>MAIL ↗</em></a>
+          <a href="tel:+821079352898"><span>010-7935-2898<small>전화 걸기</small></span><em>CALL ↗</em></a>
         </div>
       </div>
+    </div>
+  </section>
+</main>
 
-      <!-- Glossy 3D pastel-blue translucent glass flowers -->
-      <img
-        class="flower flower--large"
-        id="flowerLarge"
-        src="flower-0.webp"
-        alt="Large glossy 3D pastel-blue translucent glass flower cutout with plump glowing petals"
-        data-img="0"
-        data-ref-image="1"
-        width="270"
-        height="240"
-      >
-      <img
-        class="flower flower--small-top"
-        id="flowerSmallTop"
-        src="flower-1.webp"
-        alt="Small pale translucent pastel-blue six-petal glass blossom cutout"
-        data-img="1"
-        data-ref-image="1"
-        width="50"
-        height="50"
-      >
-      <img
-        class="flower flower--small-mid"
-        id="flowerSmallMid"
-        src="flower-2.webp"
-        alt="Small pale translucent pastel-blue twelve-petal glass blossom cutout"
-        data-img="1"
-        data-ref-image="1"
-        width="45"
-        height="45"
-      >
+<footer>
+  <b>PORTFOLIO. — 곽지인</b>
+  <span>© 2026 Kwak Jiin. All rights reserved.</span>
+</footer>
 
-      <!-- Bottom-right Korean greeting -->
-      <footer class="greeting">
-        <span>안녕하세요 :)</span>
-        <span>저는 곽지인입니다.</span>
-      </footer>
-    </section>
-  </main>
+<!-- LIGHTBOX -->
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="슬라이드 크게 보기">
+  <button class="lb-x" id="lbClose" aria-label="닫기 (Esc)">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="이전 슬라이드 (←)">‹</button>
+  <img id="lbImg" src="" alt="">
+  <div class="lb-bar">
+    <span class="cnt" id="lbCnt">1 / 1</span>
+    <span id="lbCap"></span>
+  </div>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="다음 슬라이드 (→)">›</button>
+</div>
 
-  <script>
-    (function () {
-      try {
-        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (prefersReduced) return;
+<script>
+(function(){
+  "use strict";
+  var pad = function(n){ return String(n).padStart(2, "0"); };
+  var seq = function(prefix, count){
+    var out = [];
+    for (var i = 1; i <= count; i++) out.push(prefix + "-" + pad(i) + ".webp");
+    return out;
+  };
 
-        var pageGround = document.getElementById('pageGround');
-        var flowerLarge = document.getElementById('flowerLarge');
-        var flowerSmallTop = document.getElementById('flowerSmallTop');
-        var flowerSmallMid = document.getElementById('flowerSmallMid');
+  var DECKS = {
+    "atomate-app":  { title: "01 · 아토메이트 — 모바일 앱 디자인", slides: seq("app", 14) },
+    "atomate-uxui": { title: "01 · 아토메이트 — UX/UI 디자인", slides: seq("uxui", 14) },
+    "corsair":      { title: "02 · 커세어 × 폴아웃 — 반응형 웹 디자인", slides: seq("responsive", 8) },
+    "overwatch":    { title: "03 · 오버워치 × 르세라핌 — 웹 프로모션 디자인", slides: seq("promo", 9) },
+    "rainy":        { title: "04 · 비가 갠 뒤 — 홈스크린 & 앱 아이콘", slides: seq("homescreen", 3) },
+    "motion":       { title: "모션그래픽", slides: seq("motion", 4) },
+    "character":    { title: "캐릭터 디자인", slides: seq("character", 5) },
+    "brand":        { title: "브랜드 디자인", slides: seq("brand", 4) }
+  };
+  window.__DECKS = DECKS;
 
-        var ticking = false;
+  /* ---------- build decks ---------- */
+  var decks = {};
+  Array.prototype.forEach.call(document.querySelectorAll(".deck"), function(root){
+    var key = root.getAttribute("data-deck");
+    var data = DECKS[key];
+    if (!data) return;
+    var n = data.slides.length;
+    var state = { key: key, title: data.title, slides: data.slides, i: 0, root: root };
 
-        function updateScrollParallax() {
-          var scrollY = window.scrollY || window.pageYOffset || 0;
-          var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-          var progress = Math.min(1, Math.max(0, scrollY / maxScroll));
+    root.innerHTML =
+      '<div class="stage">' +
+        '<img class="stage-img" alt="' + data.title + ' 슬라이드">' +
+        '<button class="hit" aria-label="크게 보기"></button>' +
+        '<button class="ctrl prev" aria-label="이전 슬라이드">‹</button>' +
+        '<button class="ctrl next" aria-label="다음 슬라이드">›</button>' +
+        '<span class="pill stage-cnt"></span>' +
+        '<span class="pill right">크게 보기 ⤢</span>' +
+      '</div>' +
+      '<div class="filmstrip" role="tablist" aria-label="' + data.title + ' 슬라이드 목록"></div>' +
+      '<div class="hint"><span>← → 키로도 이동할 수 있어요</span><span>슬라이드/썸네일 클릭 = 크게 보기</span></div>';
 
-          if (pageGround) {
-            pageGround.style.transform = 'translate3d(0, ' + (-scrollY * 0.15).toFixed(2) + 'px, 0)';
-          }
-          if (flowerLarge) {
-            flowerLarge.style.transform = 'translate3d(0, ' + (-progress * 40).toFixed(2) + 'px, 0)';
-          }
-          if (flowerSmallTop) {
-            flowerSmallTop.style.transform = 'translate3d(0, ' + (-progress * 20).toFixed(2) + 'px, 0)';
-          }
-          if (flowerSmallMid) {
-            flowerSmallMid.style.transform = 'translate3d(0, ' + (-progress * 28).toFixed(2) + 'px, 0)';
-          }
+    var img = root.querySelector(".stage-img");
+    var cnt = root.querySelector(".stage-cnt");
+    var prev = root.querySelector(".ctrl.prev");
+    var next = root.querySelector(".ctrl.next");
+    var strip = root.querySelector(".filmstrip");
+    var thumbs = [];
 
-          ticking = false;
-        }
+    data.slides.forEach(function(src, idx){
+      var b = document.createElement("button");
+      b.className = "thumb";
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-label", data.title + " " + (idx + 1) + "번 슬라이드");
+      b.innerHTML = '<img loading="lazy" src="' + src + '" alt="' + data.title + " " + (idx + 1) + '"><span class="n">' + pad(idx + 1) + "</span>";
+      b.addEventListener("click", function(){
+        if (state.i === idx) { openLightbox(state, idx); }
+        else { setIndex(idx); }
+      });
+      b.addEventListener("dblclick", function(){ openLightbox(state, idx); });
+      strip.appendChild(b);
+      thumbs.push(b);
+    });
 
-        window.addEventListener('scroll', function () {
-          if (!ticking) {
-            window.requestAnimationFrame(updateScrollParallax);
-            ticking = true;
-          }
-        }, { passive: true });
-      } catch (e) {
-        // Keep page complete and visible if script fails
+    function setIndex(k){
+      state.i = Math.max(0, Math.min(n - 1, k));
+      img.src = data.slides[state.i];
+      img.alt = data.title + " 슬라이드 " + (state.i + 1);
+      cnt.textContent = pad(state.i + 1) + " / " + pad(n);
+      thumbs.forEach(function(t, idx){ t.classList.toggle("active", idx === state.i); });
+      prev.disabled = state.i === 0;
+      next.disabled = state.i === n - 1;
+      // keep active thumb visible
+      var t = thumbs[state.i];
+      if (t.scrollIntoView) { try { t.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" }); } catch(e){} }
+    }
+    prev.addEventListener("click", function(){ setIndex(state.i - 1); });
+    next.addEventListener("click", function(){ setIndex(state.i + 1); });
+    root.querySelector(".hit").addEventListener("click", function(){ openLightbox(state, state.i); });
+    img.addEventListener("click", function(){ openLightbox(state, state.i); });
+
+    decks[key] = state;
+    setIndex(0);
+  });
+
+  /* ---------- lightbox ---------- */
+  var lb = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lbImg");
+  var lbCnt = document.getElementById("lbCnt");
+  var lbCap = document.getElementById("lbCap");
+  var lbPrev = document.getElementById("lbPrev");
+  var lbNext = document.getElementById("lbNext");
+  var lbClose = document.getElementById("lbClose");
+  var lbState = null; // {title, slides[], i}
+
+  function renderLightbox(){
+    if (!lbState) return;
+    lbImg.src = lbState.slides[lbState.i];
+    lbImg.alt = (lbState.title || "") + " " + (lbState.i + 1);
+    var multi = lbState.slides.length > 1;
+    lbCnt.textContent = pad(lbState.i + 1) + " / " + pad(lbState.slides.length) + (lbState.title ? " · " + lbState.title : "");
+    lbCap.textContent = "";
+    lbPrev.hidden = !multi;
+    lbNext.hidden = !multi;
+    lbPrev.disabled = lbState.i === 0;
+    lbNext.disabled = lbState.i === lbState.slides.length - 1;
+  }
+  function openLightbox(state, idx){
+    lbState = { title: typeof state === "string" ? "" : state.title, slides: typeof state === "string" ? [state] : state.slides, i: idx || 0 };
+    renderLightbox();
+    lb.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeLightbox(){
+    lb.classList.remove("open");
+    document.body.style.overflow = "";
+    lbState = null;
+  }
+  function stepLightbox(d){
+    if (!lbState) return;
+    var j = lbState.i + d;
+    if (j < 0 || j >= lbState.slides.length) return;
+    lbState.i = j;
+    renderLightbox();
+    // sync deck stage if an open deck matches
+    Object.keys(decks).forEach(function(k){
+      var st = decks[k];
+      if (st.slides === lbState.slides) {
+        st.i = j;
+        st.root.querySelector(".stage-img").src = st.slides[j];
+        st.root.querySelector(".stage-cnt").textContent = pad(j + 1) + " / " + pad(st.slides.length);
+        Array.prototype.forEach.call(st.root.querySelectorAll(".thumb"), function(t, idx){ t.classList.toggle("active", idx === j); });
       }
-    })();
-  </script>
+    });
+  }
+  lbClose.addEventListener("click", closeLightbox);
+  lbPrev.addEventListener("click", function(){ stepLightbox(-1); });
+  lbNext.addEventListener("click", function(){ stepLightbox(1); });
+  lb.addEventListener("click", function(e){ if (e.target === lb) closeLightbox(); });
+  document.addEventListener("keydown", function(e){
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    else if (e.key === "ArrowLeft") stepLightbox(-1);
+    else if (e.key === "ArrowRight") stepLightbox(1);
+  });
+  var tx = null;
+  lb.addEventListener("touchstart", function(e){ tx = e.changedTouches[0].clientX; }, {passive:true});
+  lb.addEventListener("touchend", function(e){
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx;
+    tx = null;
+    if (Math.abs(dx) > 44) stepLightbox(dx < 0 ? 1 : -1);
+  }, {passive:true});
+
+  /* ---------- single-image lightboxes (intro/contents/ending/cover) ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lightbox]"), function(el){
+    el.addEventListener("click", function(){ openLightbox(el.getAttribute("data-lightbox"), 0); });
+  });
+  document.getElementById("coverSlide").addEventListener("click", function(){ openLightbox("cover.webp", 0); });
+
+  /* ---------- nav: scroll state, spy, mobile ---------- */
+  var nav = document.getElementById("siteNav");
+  var links = Array.prototype.slice.call(document.querySelectorAll("#navLinks a"));
+  var menuBtn = document.getElementById("menuBtn");
+  var navLinks = document.getElementById("navLinks");
+  menuBtn.addEventListener("click", function(){
+    var open = navLinks.classList.toggle("open");
+    nav.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  links.forEach(function(a){ a.addEventListener("click", function(){
+    navLinks.classList.remove("open"); nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false");
+  }); });
+
+  var ticking = false;
+  function onScroll(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      nav.classList.toggle("scrolled", window.scrollY > 12);
+      ticking = false;
+    });
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+  if ("IntersectionObserver" in window) {
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var id = "#" + en.target.id;
+        links.forEach(function(a){ a.classList.toggle("active", a.getAttribute("href") === id); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+    sections.forEach(function(s){ spy.observe(s); });
+
+    var rev = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add("in"); rev.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+    Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function(el){ rev.observe(el); });
+  } else {
+    Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function(el){ el.classList.add("in"); });
+  }
+})();
+</script>
 </body>
 </html>
